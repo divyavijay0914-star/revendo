@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>REVENDO | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #101828, #23395d, #4263a5);
+}
+
+/* MAIN FULL SCREEN LAYOUT */
+
+.main-container {
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 55% 45%;
+}
+
+/* LEFT ILLUSTRATION SIDE */
+
+.left-section {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+    background:
+        radial-gradient(circle at 20% 20%, #4778d7 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, #5938a9 0%, transparent 40%),
+        linear-gradient(135deg, #142b55, #234d91, #37358d);
+    color: white;
+}
+
+.left-section::before,
+.left-section::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+}
+
+.left-section::before {
+    width: 450px;
+    height: 450px;
+    top: -180px;
+    left: -170px;
+}
+
+.left-section::after {
+    width: 550px;
+    height: 550px;
+    bottom: -280px;
+    right: -200px;
+}
+
+.brand-title {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.brand-title h1 {
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: white;
+}
+
+.brand-title p {
+    font-size: 15px;
+    color: #dbeafe;
+    margin-top: 10px;
+}
+
+/* LARGE ILLUSTRATION */
+
+.illustration {
+    width: 100%;
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.illustration svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.float-one {
+    animation: floatOne 4s ease-in-out infinite;
+}
+
+.float-two {
+    animation: floatTwo 4.5s ease-in-out infinite;
+}
+
+.float-three {
+    animation: floatOne 5s ease-in-out infinite;
+}
+
+.float-four {
+    animation: floatTwo 5s ease-in-out infinite;
+}
+
+@keyframes floatOne {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes floatTwo {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(15px);
+    }
+}
+
+.orbit {
+    transform-origin: 300px 215px;
+    animation: rotateOrbit 25s linear infinite;
+}
+
+@keyframes rotateOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.left-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.left-content h2 {
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.left-content p {
+    color: #dbeafe;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+/* RIGHT LOGIN SIDE */
+
+.right-section {
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 30px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 42px 38px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(15,23,42,0.10);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #2563eb;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    color: #8792a2;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.heading {
+    margin-bottom: 28px;
+}
+
+.heading h2 {
+    font-size: 26px;
+    color: #172033;
+    margin-bottom: 9px;
+}
+
+.heading p {
+    font-size: 13px;
+    color: #7b8494;
+    line-height: 1.6;
+}
+
+/* FLASH MESSAGE */
+
+.flash-message {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+/* INPUT FIELDS */
+
+.input-group {
+    margin-bottom: 21px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 9px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce1e9;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: #f9fafb;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #2563eb;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+/* PASSWORD */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+}
+
+/* LINKS */
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.register a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #8b95a5;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back-home:hover {
+    color: #2563eb;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #a0a7b4;
+    margin-top: 30px;
+}
+
+/* TABLET AND MOBILE */
+
+@media(max-width: 850px) {
+
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+
+    .left-section {
+        min-height: 480px;
+        padding: 35px 20px;
+    }
+
+    .illustration {
+        max-width: 480px;
+    }
+
+    .brand-title h1 {
+        font-size: 35px;
+    }
+
+    .left-content h2 {
+        font-size: 23px;
+    }
+
+    .right-section {
+        padding: 45px 20px;
+    }
+}
+
+@media(max-width: 480px) {
+
+    .left-section {
+        min-height: 370px;
+    }
+
+    .illustration {
+        max-width: 340px;
+    }
+
+    .brand-title h1 {
+        font-size: 30px;
+    }
+
+    .left-content h2 {
+        font-size: 20px;
+    }
+
+    .left-content p {
+        font-size: 12px;
+    }
+
+    .login-container {
+        padding: 32px 23px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .float-one,
+    .float-two,
+    .float-three,
+    .float-four,
+    .orbit {
+        animation: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- LEFT SIDE COLORFUL ILLUSTRATION -->
+
+    <section class="left-section">
+
+        <div class="brand-title">
+            <h1>REVENDO</h1>
+            <p>Give Products a Second Life ♻</p>
+        </div>
+
+        <div class="illustration">
+
+            <svg viewBox="0 0 600 430"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+
+                    <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#60a5fa"/>
+                        <stop offset="100%" stop-color="#2563eb"/>
+                    </linearGradient>
+
+                    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#c084fc"/>
+                        <stop offset="100%" stop-color="#7c3aed"/>
+                    </linearGradient>
+
+                    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#86efac"/>
+                        <stop offset="100%" stop-color="#16a34a"/>
+                    </linearGradient>
+
+                    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fcd34d"/>
+                        <stop offset="100%" stop-color="#f97316"/>
+                    </linearGradient>
+
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="7"/>
+                    </filter>
+
+                </defs>
+
+                <!-- Decorative background circles -->
+
+                <circle cx="300" cy="215" r="170"
+                        fill="#ffffff" opacity="0.04"/>
+
+                <circle cx="300" cy="215" r="135"
+                        fill="none"
+                        stroke="#bfdbfe"
+                        stroke-width="1.5"
+                        stroke-dasharray="5 10"
+                        opacity="0.5"/>
+
+                <!-- Orbit -->
+
+                <g class="orbit">
+
+                    <ellipse cx="300" cy="215"
+                             rx="255" ry="85"
+                             fill="none"
+                             stroke="#93c5fd"
+                             stroke-width="2"
+                             stroke-dasharray="8 12"
+                             opacity="0.8"/>
+
+                    <circle cx="45" cy="215" r="9"
+                            fill="#fbbf24"/>
+
+                    <circle cx="555" cy="215" r="8"
+                            fill="#c084fc"/>
+
+                </g>
+
+                <!-- Central planet -->
+
+                <circle cx="300" cy="215" r="100"
+                        fill="#60a5fa" opacity="0.15"
+                        filter="url(#glow)"/>
+
+                <circle cx="300" cy="215" r="82"
+                        fill="url(#planet)"/>
+
+                <circle cx="300" cy="215" r="68"
+                        fill="none"
+                        stroke="#dbeafe"
+                        stroke-width="2"
+                        opacity="0.5"/>
+
+                <text x="300" y="242"
+                      font-size="67"
+                      text-anchor="middle"
+                      fill="white">♻</text>
+
+                <!-- Product card -->
+
+                <g class="float-one">
+
+                    <rect x="38" y="70"
+                          width="135" height="115"
+                          rx="20"
+                          fill="url(#purple)"/>
+
+                    <text x="105" y="123"
+                          font-size="44"
+                          text-anchor="middle">📦</text>
+
+                    <text x="105" y="157"
+                          font-size="16"
+                          font-weight="bold"
+                          text-anchor="middle"
+                          fill="white">REUSE</text>
+
+                </g>
+
+                <!-- Sell card -->
+
+                <g class="float-two">
+
+                    <rect x="425" y="55"
+                          width="135" height="115"
+                          rx="20"
+                          fill="#dbeafe"/>
+
+                    <text x="492" y="110"
+                          font-size="44"
+                          text-anchor="middle">🏷️</text>
+
+                    <text x="492" y="145"
+                          font-size="16"
+                          font-weight="bold"
+                          text-anchor="middle"
+                          fill="#1d4ed8">SELL</text>
+
+                </g>
+
+                <!-- Eco card -->
+
+                <g class="float-three">
+
+                    <rect x="45" y="280"
+                          width="145" height="110"
+                          rx="20"
+                          fill="#fef3c7"/>
+
+                    <text x="117" y="328"
+                          font-size="42"
+                          text-anchor="middle">🌱</text>
+
+                    <text x="117" y="362"
+                          font-size="14"
+                          font-weight="bold"
+                          text-anchor="middle"
+                          fill="#92400e">ECO FRIENDLY</text>
+
+                </g>
+
+                <!-- Shopping card -->
+
+                <g class="float-four">
+
+                    <rect x="410" y="275"
+                          width="150" height="115"
+                          rx="20"
+                          fill="#ede9fe"/>
+
+                    <text x="485" y="325"
+                          font-size="42"
+                          text-anchor="middle">🛍️</text>
+
+                    <text x="485" y="359"
+                          font-size="14"
+                          font-weight="bold"
+                          text-anchor="middle"
+                          fill="#6d28d9">BUY SMART</text>
+
+                </g>
+
+                <!-- Extra floating products -->
+
+                <g class="float-two">
+
+                    <circle cx="205" cy="65" r="25"
+                            fill="#fbbf24"/>
+
+                    <text x="205" y="74"
+                          font-size="25"
+                          text-anchor="middle">✨</text>
+
+                </g>
+
+                <g class="float-one">
+
+                    <circle cx="380" cy="355" r="26"
+                            fill="#86efac"/>
+
+                    <text x="380" y="364"
+                          font-size="25"
+                          text-anchor="middle">💚</text>
+
+                </g>
+
+                <g fill="#fbbf24">
+                    <circle cx="260" cy="45" r="5"/>
+                    <circle cx="365" cy="50" r="4"/>
+                    <circle cx="225" cy="365" r="5"/>
+                    <circle cx="370" cy="180" r="4"/>
+                </g>
+
+                <g fill="#93c5fd">
+                    <circle cx="30" cy="220" r="5"/>
+                    <circle cx="570" cy="245" r="5"/>
+                    <circle cx="300" cy="405" r="5"/>
+                </g>
+
+            </svg>
+
+        </div>
+
+        <div class="left-content">
+            <h2>Discover. Reuse. Resell.</h2>
+
+            <p>
+                Buy and sell pre-loved products, discover amazing deals,
+                and make a positive impact on our planet.
+                Together, let's build a sustainable future!
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE LOGIN FORM -->
+
+    <section class="right-section">
+
+        <div class="login-container">
+
+            <div class="logo">
+                <h1>REVENDO</h1>
+                <p>Welcome to your digital marketplace</p>
+            </div>
+
+            <div class="heading">
+                <h2>Welcome Back!</h2>
+                <p>Please login to your account to continue.</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for m in messages %}
+                        <div class="flash-message">{{ m }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <div class="input-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                        autocomplete="email"
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login to REVENDO →
+                </button>
+
+            </form>
+
+            <div class="register">
+                Don't have an account?
+                <a href="/register">Create Account</a>
+            </div>
+
+            <a href="/" class="back-home">
+                ← Back to Home
+            </a>
+
+            <div class="footer">
+                © 2026 REVENDO. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const button = document.querySelector(".toggle-password");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.textContent = "Hide";
+
+    } else {
+
+        password.type = "password";
+        button.textContent = "Show";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

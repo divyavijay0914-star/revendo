@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>REVENDO | Seller Orders</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f0f4ff;
+    color: #172033;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 6%;
+    background: linear-gradient(120deg, #123b85, #2563eb, #7045c4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 5px 20px rgba(37,99,235,0.2);
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #facc15;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #facc15;
+}
+
+/* HERO SECTION */
+
+.hero {
+    padding: 55px 7%;
+    background:
+        radial-gradient(circle at 85% 20%, #7c3aed 0%, transparent 30%),
+        linear-gradient(120deg, #123b85, #2563eb, #7045c4);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.hero-text h1 {
+    font-size: 35px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 14px;
+    color: #dbeafe;
+    line-height: 1.8;
+}
+
+.hero-icon {
+    font-size: 100px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+/* SECTION TITLE */
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 25px;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #7b8494;
+    font-size: 13px;
+}
+
+/* ORDER CARD */
+
+.order-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 7px 25px rgba(30,64,175,0.08);
+    border: 1px solid #e5eaf5;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.order-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 5px;
+    background: linear-gradient(#2563eb, #8b5cf6);
+}
+
+.order-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(30,64,175,0.15);
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.product-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.price {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* ORDER INFORMATION */
+
+.order-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 23px;
+}
+
+.info-box {
+    padding: 15px;
+    border-radius: 10px;
+    background: #f1f5ff;
+    border: 1px solid #e0e7ff;
+}
+
+.info-box small {
+    display: block;
+    color: #7b8494;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.info-box strong {
+    font-size: 14px;
+    color: #253858;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 17px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.whatsapp {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+}
+
+.tracking {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.cancel {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+/* EMPTY ORDERS */
+
+.empty-box {
+    text-align: center;
+    background: white;
+    padding: 55px 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(30,64,175,0.08);
+}
+
+.empty-icon {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.empty-box h2 {
+    color: #1e3a8a;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.empty-box p {
+    color: #7b8494;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.add-product {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 25px;
+    background: linear-gradient(135deg, #16a34a, #059669);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.add-product:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(22,163,74,0.25);
+}
+
+/* FOOTER */
+
+.footer {
+    background: linear-gradient(120deg, #102c61, #1e40af, #51349a);
+    padding: 25px 15px;
+    text-align: center;
+    color: #dbeafe;
+    font-size: 12px;
+    margin-top: 50px;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 10px;
+}
+
+.footer a:hover {
+    color: #facc15;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 26px;
+    }
+
+    .hero-icon {
+        font-size: 65px;
+    }
+
+    .order-info {
+        grid-template-columns: 1fr;
+    }
+
+    .order-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        text-align: center;
+        width: 100%;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .order-card {
+        padding: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+        REVENDO <span>♻</span>
+    </div>
+
+    <nav class="nav-links">
+
+        <a href="/">🏠 Home</a>
+
+        <a href="/my_orders">📦 My Orders</a>
+
+        <a href="/profile">👤 Profile</a>
+
+        <a href="/admin">⚙ Admin</a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>📦 Orders Received By Me</h1>
+
+        <p>
+            Welcome to your REVENDO Seller Dashboard!
+            Manage your customer orders, contact buyers,
+            confirm deliveries and track your sales easily.
+        </p>
+
+    </div>
+
+    <div class="hero-icon">
+        🛍️
+    </div>
+
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <div class="section-title">
+
+        <h2>My Received Orders ✨</h2>
+
+        <p>
+            Buyers who have booked your products will be shown here.
+            Contact buyers and confirm delivery.
+        </p>
+
+    </div>
+
+
+    <!-- ORDER LOOP -->
+
+    {% for o in orders %}
+
+    <div class="order-card">
+
+        <div class="order-top">
+
+            <div class="product-name">
+                🛒 {{o['product']}}
+            </div>
+
+            <div class="price">
+                ₹ {{o['price']}}
+            </div>
+
+        </div>
+
+
+        <div class="order-info">
+
+            <div class="info-box">
+
+                <small>👤 BUYER NAME</small>
+
+                <strong>{{o['user']}}</strong>
+
+            </div>
+
+            <div class="info-box">
+
+                <small>📋 ORDER STATUS</small>
+
+                <span class="status">
+                    {{o['status']}}
+                </span>
+
+            </div>
+
+            <div class="info-box">
+
+                <small>🏪 SELLER NAME</small>
+
+                <strong>{{o['seller']}}</strong>
+
+            </div>
+
+            <div class="info-box">
+
+                <small>♻ MARKETPLACE</small>
+
+                <strong>REVENDO</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+            <button
+                type="button"
+                class="btn whatsapp"
+            >
+                📞 Contact Buyer - WhatsApp
+            </button>
+
+            <a href="/tracking" class="btn tracking">
+                📦 Update Tracking
+            </a>
+
+            <a
+                href="/delete_order/{{o['id']}}"
+                class="btn cancel"
+                onclick="return confirm('Are you sure to cancel this order?')"
+            >
+                ❌ Cancel Order
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+
+    <!-- NO ORDERS -->
+
+    <div class="empty-box">
+
+        <div class="empty-icon">
+            📦
+        </div>
+
+        <h2>No Orders Yet!</h2>
+
+        <p>
+            No one has booked your product yet.
+        </p>
+
+        <p>
+            Start selling your products on REVENDO
+            and share your product listings with friends.
+        </p>
+
+        <a href="/add_product" class="add-product">
+            + Add New Product
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 REVENDO. All Rights Reserved.
+    </p>
+
+    <br>
+
+    <a href="/">Home</a> |
+    <a href="/my_orders">My Orders</a> |
+    <a href="/profile">My Profile</a>
+
+    <br><br>
+
+    <p>♻ Reuse More. Waste Less. Live Green.</p>
+
+</footer>
+
+</body>
+</html>

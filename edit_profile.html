@@ -1,0 +1,272 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile - REVENDO</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 15px;
+    background: linear-gradient(120deg, #ff6ec4, #7873f5, #42e695, #ffb347);
+    background-size: 300% 300%;
+    animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.header {
+    max-width: 750px;
+    margin: 0 auto 25px;
+    padding: 18px 25px;
+    border-radius: 18px;
+    background: linear-gradient(100deg, #ff512f, #dd2476, #6a11cb);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 8px 25px #0003;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.header a:hover {
+    color: #ffe66d;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 32px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px #0003;
+    border-top: 8px solid #ff4b91;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.avatar {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb6d9, #c4b5fd, #a5f3fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    box-shadow: 0 10px 25px #a78bfa55;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+}
+
+.hero h1 {
+    font-size: 30px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff512f, #dd2476, #6a11cb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 9px;
+}
+
+.hero p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.form-title {
+    color: #7c2d92;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #7c2d92;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e9d5ff;
+    border-radius: 12px;
+    outline: none;
+    background: linear-gradient(100deg, #fff7ed, #fdf4ff);
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #ec4899;
+    box-shadow: 0 0 0 4px #fbcfe8;
+    background: white;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+button, .back-btn {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+button {
+    background: linear-gradient(100deg, #ff512f, #dd2476, #6a11cb);
+    box-shadow: 0 7px 18px #dd247655;
+}
+
+.back-btn {
+    background: linear-gradient(100deg, #4776e6, #11998e);
+}
+
+button:hover, .back-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #0003;
+}
+
+.tip {
+    margin-top: 25px;
+    padding: 16px;
+    background: linear-gradient(110deg, #fef3c7, #ffedd5);
+    border-left: 5px solid #f59e0b;
+    border-radius: 13px;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .container {
+        padding: 22px 17px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">REVENDO 🇮🇳</div>
+    <a href="/profile">👤 My Profile</a>
+</div>
+
+<div class="container">
+
+    <div class="hero">
+        <div class="avatar">👤</div>
+        <h1>Edit Your Profile</h1>
+        <p>✨ Keep your personal information updated on REVENDO!</p>
+    </div>
+
+    <h2 class="form-title">💜 Personal Information</h2>
+
+    <form method="POST">
+
+        <label>👤 Your Name</label>
+        <input
+            type="text"
+            name="name"
+            value="{{u['name']}}"
+            placeholder="Enter Your Full Name"
+            required
+        >
+
+        <label>📱 Phone Number</label>
+        <input
+            type="tel"
+            name="phone"
+            value="{{u['phone']}}"
+            placeholder="Enter Your Phone Number"
+        >
+
+        <div class="button-group">
+            <button type="submit">✨ Update Profile</button>
+            <a href="/profile" class="back-btn">← Back</a>
+        </div>
+
+    </form>
+
+    <div class="tip">
+        🔒 <b>Your Profile, Your Control!</b><br>
+        Keep your name and phone number accurate so you can manage your REVENDO account easily.
+    </div>
+
+    <div class="footer">
+        Made with 💜 for REVENDO 🇮🇳
+    </div>
+
+</div>
+
+</body>
+</html>
+```

@@ -1,0 +1,355 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Complaint - REVENDO</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 12px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#a18cd1,#84fab0,#fbc2eb);
+    background-size: 400% 400%;
+    animation: rainbow 12s ease infinite;
+    min-height: 100vh;
+}
+
+@keyframes rainbow {
+    0% {background-position:0% 50%}
+    50% {background-position:100% 50%}
+    100% {background-position:0% 50%}
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255,255,255,.97);
+    padding: 28px;
+    border-radius: 23px;
+    box-shadow: 0 10px 30px #0002;
+}
+
+.header {
+    text-align: center;
+    background: linear-gradient(135deg,#667eea,#764ba2,#f107a3);
+    color: white;
+    padding: 25px 15px;
+    border-radius: 18px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.header p {
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.illustration {
+    text-align: center;
+    font-size: 65px;
+    padding: 18px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-10px)}
+}
+
+.intro {
+    text-align: center;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.process-title,
+.form-title {
+    text-align: center;
+    color: #7028c5;
+    margin-top: 28px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin: 20px 0 30px;
+}
+
+.step {
+    padding: 20px 12px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 13px #0001;
+}
+
+.step:nth-child(1) {
+    background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+}
+
+.step:nth-child(2) {
+    background: linear-gradient(135deg,#d4fc79,#96e6a1);
+}
+
+.step:nth-child(3) {
+    background: linear-gradient(135deg,#fddb92,#d1fdff);
+}
+
+.symbol {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.step b {
+    display: block;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.step small {
+    color: #555;
+    line-height: 1.5;
+    display: block;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+form {
+    background: #faf7ff;
+    padding: 22px;
+    border-radius: 17px;
+    border: 1px solid #eadcff;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: #512b81;
+    margin: 15px 0 7px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #dfd0f5;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    background: white;
+    transition: .3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #8e54e9;
+    box-shadow: 0 0 7px #8e54e955;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg,#11998e,#38ef7d);
+    box-shadow: 0 5px 15px #11998e44;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    transform: scale(1.03);
+    background: linear-gradient(135deg,#4776e6,#8e54e9);
+}
+
+.notice {
+    background: linear-gradient(135deg,#fff3cd,#ffe0a3);
+    color: #795500;
+    padding: 18px;
+    border-radius: 13px;
+    margin-top: 22px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+    line-height: 2;
+}
+
+.footer a {
+    color: #7028c5;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 17px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>📩 REVENDO Support Center</h1>
+        <p>We are here to help you solve your problems!</p>
+    </div>
+
+    <!-- ILLUSTRATION -->
+    <div class="illustration">
+        🛠️ 📦 💬
+    </div>
+
+    <div class="intro">
+        <h2>How Can We Help You?</h2>
+        <p>
+            Facing an issue with your order, product, payment or delivery?
+            Submit your complaint and our support team will review it.
+        </p>
+    </div>
+
+    <!-- COMPLAINT PROCESS -->
+    <h2 class="process-title">📋 Complaint Process</h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="symbol">📝</div>
+            <b>1. Submit</b>
+            <small>Tell us about your problem.</small>
+        </div>
+
+        <div class="step">
+            <div class="symbol">🔍</div>
+            <b>2. Review</b>
+            <small>Our team reviews your complaint.</small>
+        </div>
+
+        <div class="step">
+            <div class="symbol">✅</div>
+            <b>3. Resolve</b>
+            <small>We work to resolve your issue.</small>
+        </div>
+
+    </div>
+
+    <!-- COMPLAINT FORM -->
+    <h2 class="form-title">📝 Submit Your Complaint</h2>
+    <p class="form-subtitle">
+        Please fill in the details below.
+    </p>
+
+    <form action="/complaint" method="POST">
+
+        <label>Complaint Number</label>
+        <input type="text"
+               name="complaint_no"
+               placeholder="Enter Complaint Number">
+
+        <label>Customer Name</label>
+        <input type="text"
+               name="name"
+               placeholder="Enter your name"
+               required>
+
+        <label>Order ID</label>
+        <input type="text"
+               name="order_id"
+               placeholder="Enter Order ID"
+               required>
+
+        <label>Complaint Type</label>
+        <select name="complaint_type" required>
+            <option value="">Select Complaint Type</option>
+            <option>Product Damaged</option>
+            <option>Wrong Product</option>
+            <option>Payment Issue</option>
+            <option>Delivery Issue</option>
+            <option>Other</option>
+        </select>
+
+        <label>Complaint Description</label>
+        <textarea name="description"
+                  placeholder="Explain your problem..."
+                  required></textarea>
+
+        <button type="submit" class="submit-btn">
+            Submit Complaint 🚀
+        </button>
+
+    </form>
+
+    <!-- NOTICE -->
+    <div class="notice">
+        💡 <b>Important Notice</b><br>
+        Please provide correct order details.
+        Our REVENDO support team will review your complaint.
+        Thank you for choosing REVENDO!
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 REVENDO | Buy and Sell Pre-Owned Products
+        <br>
+        <a href="/">🏠 Home</a>
+        <a href="/my_orders">📦 My Orders</a>
+    </div>
+
+</div>
+
+</body>
+</html>
+```

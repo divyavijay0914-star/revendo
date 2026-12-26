@@ -1,0 +1,303 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - REVENDO</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 15px;
+    background: linear-gradient(120deg, #ff6ec4, #7873f5, #42e695, #ffb347);
+    background-size: 300% 300%;
+    animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.header {
+    max-width: 750px;
+    margin: 0 auto 25px;
+    padding: 18px 25px;
+    border-radius: 18px;
+    background: linear-gradient(100deg, #ff512f, #dd2476, #6a11cb);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 8px 25px #0003;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 14px;
+    font-weight: 700;
+}
+
+.header a:hover {
+    color: #ffe66d;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 32px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px #0003;
+    border-top: 8px solid #ff4b91;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.heading .icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.heading h1 {
+    font-size: 31px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff512f, #dd2476, #6a11cb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.heading p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.info-card {
+    padding: 19px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.escrow {
+    background: linear-gradient(110deg, #dbeafe, #e9d5ff);
+    border-left: 6px solid #7c3aed;
+    color: #4c1d95;
+}
+
+.green {
+    background: linear-gradient(110deg, #bbf7d0, #a7f3d0);
+    border-left: 6px solid #10b981;
+    color: #065f46;
+}
+
+.info-card strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 19px;
+    margin-bottom: 8px;
+    color: #7c2d92;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e9d5ff;
+    border-radius: 12px;
+    outline: none;
+    background: linear-gradient(100deg, #fff7ed, #fdf4ff);
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #ec4899;
+    box-shadow: 0 0 0 4px #fbcfe8;
+    background: white;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 17px;
+    border: none;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(100deg, #ff512f, #dd2476, #6a11cb);
+    background-size: 200%;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 7px 18px #dd247655;
+}
+
+button:hover {
+    background-position: right;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #dd247677;
+}
+
+.privacy {
+    margin-top: 22px;
+    padding: 17px;
+    background: linear-gradient(110deg, #fef3c7, #ffedd5);
+    border-radius: 13px;
+    border-left: 5px solid #f59e0b;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer-links {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 14px;
+    line-height: 2.5;
+}
+
+.footer-links a {
+    color: #9333ea;
+    text-decoration: none;
+    font-weight: 800;
+    margin: 0 5px;
+}
+
+.footer-links a:hover {
+    color: #ec4899;
+    text-decoration: underline;
+}
+
+@media(max-width:600px) {
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .header a {
+        margin: 0 7px;
+    }
+
+    .container {
+        padding: 22px 16px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">REVENDO 🇮🇳</div>
+    <div>
+        <a href="/">🏠 Home</a>
+        <a href="/cart">🛒 Cart</a>
+        <a href="/my_orders">📦 My Orders</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="heading">
+        <div class="icon">🎁</div>
+        <h1>Complete Your Order!</h1>
+        <p>Just a few details before your shopping journey is complete ✨</p>
+    </div>
+
+    <div class="info-card escrow">
+        <strong>🔐 Escrow Payment – Safe & Private</strong>
+        Your money will stay safe with REVENDO first.
+        Seller will receive payment only after successful delivery.
+    </div>
+
+    <div class="info-card green">
+        <strong>🌱 Green Rewards</strong>
+        You will earn Green Points on this order. Shop more, earn more!
+    </div>
+
+    <form method="POST" action="/checkout">
+
+        <label>👤 Full Name</label>
+        <input type="text" name="name"
+               placeholder="Enter Your Full Name" required>
+
+        <label>📱 Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="Enter Phone Number" required>
+
+        <label>📍 Full Address</label>
+        <input type="text" name="address"
+               placeholder="Village / City, Pincode" required>
+
+        <label>💳 Payment Method</label>
+        <select name="payment" required>
+            <option value="COD">💵 Cash on Delivery (COD)</option>
+            <option value="UPI">📲 UPI Payment</option>
+            <option value="Escrow">🔐 Escrow Secure Payment</option>
+        </select>
+
+        <button type="submit">
+            🎉 Place Order - Confirm!
+        </button>
+
+    </form>
+
+    <div class="privacy">
+        🛡️ <b>Your Privacy Matters!</b><br>
+        Your phone number will not be shown to the seller.
+        Only a masked format like XXXXX will be visible for privacy.
+    </div>
+
+    <div class="footer-links">
+        <a href="/cart">🛒 Back to Cart</a> |
+        <a href="/tracking">📍 Track Order</a> |
+        <a href="/">🏠 Continue Shopping</a>
+    </div>
+
+</div>
+
+</body>
+</html>
+```

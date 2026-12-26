@@ -1,0 +1,1 @@
+<!DOCTYPE html><html><body style="font-family:Arial;padding:20px"><h1>My Orders</h1>{% for o in orders %}<div style="background:white;padding:15px;margin:10px;border-radius:10px"><b>Order #{{o.id}}</b> - ₹{{o.total}} - {{o.status}} <a href="/tracking/{{o.id}}">Track Order</a></div>{% else %}<p>No orders yet.</p>{% endfor %}<a href="/">Home</a></body></html>

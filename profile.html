@@ -1,0 +1,585 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVENDO - My Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(120deg, #ff6ec4, #7873f5, #42e695, #ffb347);
+    background-size: 300% 300%;
+    animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.header {
+    background: linear-gradient(100deg, #ff512f, #dd2476, #6a11cb);
+    color: white;
+    padding: 18px 25px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 8px 25px #0003;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.header a:hover {
+    color: #ffe66d;
+}
+
+.profile-hero {
+    margin-top: 25px;
+    padding: 35px 20px;
+    background: white;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 30px #0002;
+    border-top: 7px solid #ff4b91;
+}
+
+.avatar {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb6d9, #c4b5fd, #a5f3fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    box-shadow: 0 8px 20px #a78bfa55;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-9px);}
+}
+
+.profile-hero h1 {
+    font-size: 30px;
+    background: linear-gradient(90deg, #ff512f, #dd2476, #6a11cb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+}
+
+.profile-hero h2 {
+    color: #6d28d9;
+    margin-bottom: 8px;
+}
+
+.profile-hero p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.verified {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 22px;
+    box-shadow: 0 8px 25px #0002;
+}
+
+.section-title {
+    color: #7c2d92;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.detail-item {
+    padding: 17px;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #fff1f2, #f3e8ff);
+    border-left: 5px solid #ec4899;
+    overflow-wrap: anywhere;
+}
+
+.detail-item:nth-child(2) {
+    background: linear-gradient(120deg, #dbeafe, #e0e7ff);
+    border-color: #3b82f6;
+}
+
+.detail-item:nth-child(3) {
+    background: linear-gradient(120deg, #dcfce7, #ccfbf1);
+    border-color: #10b981;
+}
+
+.detail-item b {
+    color: #6d28d9;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.detail-item span {
+    color: #555;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 20px;
+    color: white;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px #0003;
+}
+
+.edit-btn {
+    background: linear-gradient(100deg, #4776e6, #8e54e9);
+}
+
+.sell-btn {
+    background: linear-gradient(100deg, #11998e, #38ef7d);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.stat {
+    padding: 22px 12px;
+    text-align: center;
+    color: white;
+    border-radius: 17px;
+    box-shadow: 0 7px 18px #0002;
+    transition: 0.3s;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+}
+
+.stat:nth-child(1) {
+    background: linear-gradient(135deg, #ff512f, #f09819);
+}
+
+.stat:nth-child(2) {
+    background: linear-gradient(135deg, #4776e6, #8e54e9);
+}
+
+.stat:nth-child(3) {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+
+.stat:nth-child(4) {
+    background: linear-gradient(135deg, #f953c6, #b91d73);
+}
+
+.stat-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.stat b {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.stat span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.products-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.products-heading h2 {
+    color: #7c2d92;
+    font-size: 23px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: linear-gradient(145deg, #fff1f2, #f3e8ff, #eff6ff);
+    border: 1px solid #e9d5ff;
+    padding: 13px;
+    border-radius: 17px;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px #8b5cf633;
+}
+
+.product img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #eee;
+}
+
+.product h3 {
+    color: #6d28d9;
+    margin-top: 12px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.price {
+    color: #e11d48;
+    font-size: 19px;
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.product-info {
+    color: #777;
+    font-size: 13px;
+    margin: 6px 0 12px;
+}
+
+.product .btn {
+    display: block;
+    width: 100%;
+    margin-top: 9px;
+    padding: 11px;
+}
+
+.view-btn {
+    background: linear-gradient(100deg, #4776e6, #6a11cb);
+}
+
+.update-btn {
+    background: linear-gradient(100deg, #ff9800, #ff512f);
+}
+
+.delete {
+    display: block;
+    text-align: center;
+    margin-top: 13px;
+    color: #e11d48;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.delete:hover {
+    text-decoration: underline;
+}
+
+.empty {
+    padding: 35px 15px;
+    text-align: center;
+    background: linear-gradient(120deg, #fff1f2, #f3e8ff);
+    border-radius: 15px;
+}
+
+.empty .emoji {
+    font-size: 60px;
+    margin-bottom: 12px;
+}
+
+.empty h3 {
+    color: #7c2d92;
+    margin-bottom: 10px;
+}
+
+.footer {
+    text-align: center;
+    margin: 25px 0 10px;
+    color: white;
+    line-height: 2.5;
+    font-weight: 700;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+.footer a:hover {
+    color: #ffe66d;
+}
+
+@media(max-width:700px) {
+    body {
+        padding: 12px;
+    }
+
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .header nav {
+        justify-content: center;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-hero h1 {
+        font-size: 25px;
+    }
+}
+
+@media(max-width:380px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<div class="header">
+    <div class="logo">REVENDO 🇮🇳</div>
+
+    <nav>
+        <a href="/">🏠 Home</a>
+        <a href="/my_orders">📦 My Orders</a>
+        <a href="/seller_orders">🛍️ Seller Orders</a>
+        <a href="/admin">⚙️ Admin</a>
+        <a href="/logout">🚪 Logout</a>
+    </nav>
+</div>
+
+<!-- PROFILE HERO -->
+<div class="profile-hero">
+    <div class="avatar">👤</div>
+
+    <h1>My REVENDO Profile</h1>
+
+    <h2>@{{user}}</h2>
+
+    <p>Sustainable Reseller | Give Old Items A New Life 🌱</p>
+
+    <div class="verified">✓ Verified Seller</div>
+</div>
+
+<!-- PROFILE DETAILS -->
+<div class="card">
+
+    <h2 class="section-title">💜 Personal Information</h2>
+
+    <div class="details">
+
+        <div class="detail-item">
+            <b>👤 Name</b>
+            <span>{{user}}</span>
+        </div>
+
+        <div class="detail-item">
+            <b>📧 Email</b>
+            <span>{% if u %}{{u['email']}}{% else %}Not Available{% endif %}</span>
+        </div>
+
+        <div class="detail-item">
+            <b>📱 Phone</b>
+            <span>{% if u and u['phone'] %}{{u['phone']}}{% else %}Not Added - Click Edit Profile To Add{% endif %}</span>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <a href="/edit_profile" class="btn edit-btn">✏️ Edit Profile</a>
+        <a href="/add_product" class="btn sell-btn">➕ Sell New Product</a>
+    </div>
+
+</div>
+
+<!-- STATISTICS -->
+<div class="stats">
+
+    <div class="stat">
+        <div class="stat-icon">📦</div>
+        <b>{{products|length}}</b>
+        <span>Products Uploaded</span>
+    </div>
+
+    <div class="stat">
+        <div class="stat-icon">👥</div>
+        <b>{{total_members}}</b>
+        <span>Members</span>
+    </div>
+
+    <div class="stat">
+        <div class="stat-icon">🛍️</div>
+        <b>{{active_sellers}}</b>
+        <span>Active Sellers</span>
+    </div>
+
+    <div class="stat">
+        <div class="stat-icon">🌱</div>
+        <b>{{green_points}}</b>
+        <span>Green Points</span>
+    </div>
+
+</div>
+
+<!-- MY PRODUCTS -->
+<div class="card">
+
+    <div class="products-heading">
+        <h2>🛒 My Products</h2>
+        <a href="/add_product" class="btn sell-btn">+ Add Product</a>
+    </div>
+
+    <div class="product-grid">
+
+        {% for p in products %}
+
+        <div class="product">
+
+            <img
+                src="{{p['image']}}"
+                alt="{{p['name']}}"
+                onerror="this.style.display='none'"
+            >
+
+            <h3>{{p['name']}}</h3>
+
+            <div class="price">₹{{p['price']}}</div>
+
+            <div class="product-info">
+                📊 Stock: {{p['stock']}}<br><br>
+                📂 Category: {{p['category']}}
+            </div>
+
+            <a href="/product/{{p['id']}}" class="btn view-btn">
+                👁️ View Details
+            </a>
+
+            <a href="/edit_product/{{p['id']}}" class="btn update-btn">
+                ✏️ Edit / Update
+            </a>
+
+            <a
+                href="/delete_product/{{p['id']}}"
+                class="delete"
+                onclick="return confirm('Are you sure to delete?')"
+            >
+                🗑️ Delete This Item
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty" style="grid-column:1/-1">
+            <div class="emoji">📦</div>
+            <h3>No Products Yet!</h3>
+            <p style="color:#777;margin-bottom:15px">
+                Start selling and give your old items a new life.
+            </p>
+            <a href="/add_product" class="btn sell-btn">
+                ➕ Sell Your First Product
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <a href="/">🏠 Back to Home</a> |
+    <a href="/my_orders">📦 My Orders</a> |
+    <a href="/complaint">📩 Complaint Box</a>
+
+    <p>Made with 💜 for REVENDO 🇮🇳</p>
+</div>
+
+</body>
+</html>
+```

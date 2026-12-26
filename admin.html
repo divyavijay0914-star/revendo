@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>REVENDO - Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f1f5ff;
+    color: #172554;
+    padding: 25px;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(120deg,#17428e,#2563eb,#7044c9);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 8px 25px rgba(37,99,235,.2);
+}
+
+.header b {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.header a:hover {
+    color: #facc15;
+}
+
+/* PAGE HEADING */
+
+.welcome {
+    margin: 30px 0 25px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* STAT CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+    border-bottom: 4px solid #2563eb;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(37,99,235,.15);
+}
+
+.card .icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: #2563eb;
+    margin-bottom: 7px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.card:nth-child(2) { border-color: #16a34a; }
+.card:nth-child(2) h2 { color: #16a34a; }
+
+.card:nth-child(3) { border-color: #f59e0b; }
+.card:nth-child(3) h2 { color: #f59e0b; }
+
+.card:nth-child(4) { border-color: #9333ea; }
+.card:nth-child(4) h2 { color: #9333ea; }
+
+/* SECTIONS */
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.05);
+    overflow-x: auto;
+}
+
+.section h2 {
+    color: #1e3a8a;
+    font-size: 19px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #eaf0ff;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ROWS */
+
+.row {
+    padding: 15px;
+    margin: 8px 0;
+    background: #f8faff;
+    border: 1px solid #e8eefc;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #475569;
+    line-height: 2;
+    overflow-wrap: anywhere;
+    transition: .2s;
+}
+
+.row:hover {
+    background: #edf4ff;
+    border-color: #b9d0ff;
+}
+
+/* LINKS */
+
+.action-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 5px;
+}
+
+.action-link:hover {
+    text-decoration: underline;
+}
+
+.delete-link {
+    color: #dc2626;
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 8px;
+}
+
+.delete-link:hover {
+    text-decoration: underline;
+}
+
+/* CATEGORY */
+
+.category {
+    display: inline-block;
+    background: linear-gradient(135deg,#dbeafe,#ede9fe);
+    color: #4338ca;
+    padding: 10px 17px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* EMPTY MESSAGE */
+
+.empty {
+    padding: 20px;
+    text-align: center;
+    color: #94a3b8;
+    background: #f8faff;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.footer a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 20px;
+    }
+
+    .header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header a {
+        margin: 0;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .card {
+        padding: 18px 8px;
+    }
+
+    .card h2 {
+        font-size: 24px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <b>♻ REVENDO 🇮🇳 - ADMIN 👑</b>
+
+    <nav>
+        <a href="/">🏠 Home</a>
+        <a href="/profile">👤 Profile</a>
+        <a href="/logout">🚪 Logout</a>
+    </nav>
+
+</div>
+
+
+<!-- WELCOME -->
+
+<div class="welcome">
+
+    <h1>👑 Admin Dashboard</h1>
+
+    <p>
+        Welcome, <b>{{user}}</b>!
+        Manage users, products, categories, orders
+        and complaints from your REVENDO control center.
+    </p>
+
+</div>
+
+
+<!-- DASHBOARD STATISTICS -->
+
+<div class="stats">
+
+    <div class="card">
+        <div class="icon">👥</div>
+        <h2>{{users|length}}</h2>
+        <p>Total Users</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📦</div>
+        <h2>{{products|length}}</h2>
+        <p>Total Products</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🛒</div>
+        <h2>{{orders|length}}</h2>
+        <p>Total Orders</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">📩</div>
+        <h2>{{complaints|length}}</h2>
+        <p>Total Complaints</p>
+    </div>
+
+</div>
+
+
+<!-- USER MANAGEMENT -->
+
+<div class="section">
+
+    <h2>👥 1. User Management - {{users|length}}</h2>
+
+    {% for u in users %}
+
+    <div class="row">
+
+        👤 <b>{{u['name']}}</b> |
+        📧 {{u['email']}} |
+        📞 {{u['phone']}}
+
+        <a class="delete-link"
+           href="/admin/delete_user/{{u['id']}}"
+           onclick="return confirm('Are you sure to delete this user?')">
+           🗑 Delete
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">No users found.</div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- PRODUCT MANAGEMENT -->
+
+<div class="section">
+
+    <h2>📦 2. Product Management - {{products|length}}</h2>
+
+    {% for p in products %}
+
+    <div class="row">
+
+        🛍️ <b>{{p['name']}}</b><br>
+
+        💰 Price: Rs.{{p['price']}}<br>
+
+        👤 Seller: {{p['seller']}}<br>
+
+        🏷️ Category: {{p['category']}}<br>
+
+        <a class="action-link" href="/edit_product/{{p['id']}}">
+            ✏️ Verify / Edit
+        </a>
+
+        |
+
+        <a class="delete-link"
+           href="/delete_product/{{p['id']}}"
+           onclick="return confirm('Are you sure to delete this product?')">
+           🗑 Delete
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">No products found.</div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- CATEGORY MANAGEMENT -->
+
+<div class="section">
+
+    <h2>🏷️ 3. Category Management</h2>
+
+    {% for c in categories %}
+
+        <span class="category">
+            ✨ {{c['category']}}
+        </span>
+
+    {% else %}
+
+        <div class="empty">No categories found.</div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- ORDER MANAGEMENT -->
+
+<div class="section">
+
+    <h2>🛒 4. Order Management - {{orders|length}}</h2>
+
+    {% for o in orders %}
+
+    <div class="row">
+
+        📦 <b>{{o['product']}}</b><br>
+
+        💰 Price: Rs.{{o['price']}}<br>
+
+        👤 Buyer: {{o['user']}}<br>
+
+        🏪 Seller: {{o['seller']}}<br>
+
+        <span style="color:#16a34a;font-weight:700">
+            Status: {{o['status']}}
+        </span>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">No orders found.</div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- COMPLAINT MANAGEMENT -->
+
+<div class="section">
+
+    <h2>📩 5. Complaint Management - {{complaints|length}}</h2>
+
+    {% for co in complaints %}
+
+    <div class="row">
+
+        👤 <b>{{co['name']}}</b><br>
+
+        💬 {{co['msg']}}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">No complaints found.</div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    <p>♻ REVENDO - Making Reuse Easy and Smart</p>
+
+    <br>
+
+    <a href="/">Home</a> |
+    <a href="/complaint">Complaint Box</a> |
+    <a href="/profile">My Profile</a>
+
+    <br><br>
+
+    © 2026 REVENDO. All Rights Reserved.
+
+</div>
+
+</body>
+</html>

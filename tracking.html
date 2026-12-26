@@ -1,0 +1,454 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Tracking - REVENDO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#a18cd1,#84fab0,#fbc2eb,#fddb92);
+    background-size: 400% 400%;
+    animation: rainbow 12s ease infinite;
+}
+
+@keyframes rainbow {
+    0% {background-position:0% 50%}
+    50% {background-position:100% 50%}
+    100% {background-position:0% 50%}
+}
+
+.header {
+    background: linear-gradient(135deg,#4776e6,#8e54e9,#f107a3);
+    color: white;
+    padding: 17px 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 850px;
+    margin: 0 auto 20px;
+    box-shadow: 0 6px 18px #0002;
+}
+
+.header b {
+    font-size: 22px;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    margin: 5px 8px;
+    font-weight: bold;
+}
+
+.header a:hover {
+    text-decoration: underline;
+}
+
+.box {
+    background: rgba(255,255,255,.96);
+    padding: 25px;
+    max-width: 850px;
+    margin: auto;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px #0002;
+}
+
+.main-title {
+    text-align: center;
+    color: #7429c6;
+    font-size: 30px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    line-height: 1.6;
+}
+
+.banner {
+    background: linear-gradient(135deg,#d4fc79,#96e6a1);
+    padding: 18px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 20px 0;
+    color: #155724;
+}
+
+.order-box {
+    border: 2px solid #e4d5ff;
+    padding: 20px;
+    border-radius: 18px;
+    margin: 22px 0;
+    background: linear-gradient(135deg,#fff,#f9f3ff);
+    box-shadow: 0 5px 15px #0000000d;
+}
+
+.order-heading {
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.order-info {
+    background: #fff3cd;
+    padding: 13px;
+    border-radius: 12px;
+    line-height: 1.8;
+    color: #755400;
+}
+
+.phone-box {
+    background: linear-gradient(135deg,#d4fc79,#96e6a1);
+    padding: 17px;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+.phone-box h4 {
+    color: #155724;
+    margin-top: 0;
+}
+
+.input-group {
+    margin: 12px 0;
+}
+
+input {
+    padding: 12px;
+    width: 100%;
+    border: 2px solid #b8dfc1;
+    border-radius: 9px;
+    margin-top: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #11998e;
+}
+
+.track-btn {
+    background: linear-gradient(135deg,#4776e6,#8e54e9);
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px 3px;
+    transition: .3s;
+}
+
+.track-btn:hover {
+    transform: scale(1.05);
+}
+
+.cancel-btn {
+    background: linear-gradient(135deg,#ff416c,#ff4b2b);
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px 3px;
+}
+
+.step {
+    padding: 14px;
+    border-left: 5px solid #ccc;
+    margin: 9px 0;
+    background: #f5f5f5;
+    border-radius: 8px;
+    color: #555;
+    transition: .3s;
+}
+
+.step.done {
+    border-color: #16a34a;
+    background: linear-gradient(135deg,#d4fc79,#96e6a1);
+    color: #155724;
+    font-weight: bold;
+}
+
+.map-box {
+    border: 3px solid #8e54e9;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 12px 0;
+    box-shadow: 0 5px 15px #0002;
+}
+
+.map-box iframe {
+    display: block;
+    width: 100%;
+    height: 260px;
+}
+
+.delivery-person {
+    background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+    padding: 15px;
+    border-radius: 13px;
+    margin: 12px 0;
+    color: #512b81;
+}
+
+.delivery-person a {
+    color: #512b81;
+    font-weight: bold;
+}
+
+.escrow {
+    background: linear-gradient(135deg,#a1ffce,#faffd1);
+    color: #176b45;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.button-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.button-area a {
+    text-decoration: none;
+}
+
+.empty {
+    text-align: center;
+    background: #f1eaff;
+    padding: 30px;
+    border-radius: 15px;
+    color: #6a11cb;
+}
+
+.empty-icon {
+    font-size: 55px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px;
+    line-height: 2.2;
+}
+
+.footer a {
+    color: #7429c6;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 5px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 10px;
+    }
+
+    .box {
+        padding: 15px;
+    }
+
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .main-title {
+        font-size: 25px;
+    }
+
+    .order-box {
+        padding: 13px;
+    }
+
+    .map-box iframe {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <b>🌈 REVENDO 🇮🇳</b>
+    <div>
+        <a href="/">🏠 Home</a>
+        <a href="/my_orders">📦 My Orders</a>
+        <a href="/cart">🛒 Cart</a>
+    </div>
+</div>
+
+<div class="box">
+
+<h1 class="main-title">📦 Order Tracking</h1>
+
+<p class="subtitle">
+    Track all your orders here and stay updated about your delivery.
+</p>
+
+<div class="banner">
+    🔒 <b>Your Money is Safe with REVENDO!</b><br>
+    Your money stays protected in Escrow until delivery.
+</div>
+
+{% for o in orders %}
+
+<div class="order-box">
+
+    <div class="order-heading">
+        <h3>📦 Order ID: {{o['id']}} - {{o['product']}}</h3>
+        <p>📌 Current Status: <b>{{o['status']}}</b></p>
+    </div>
+
+    <div class="order-info">
+        <b>💰 Price:</b> Rs.{{o['price']}}<br>
+        <b>🧑 Seller:</b> {{o['seller']}}<br>
+        <b>👤 Buyer:</b> {{o['user']}}
+    </div>
+
+    <div class="phone-box">
+        <h4>📞 Delivery Details</h4>
+
+        <div class="input-group">
+            <b>Your Phone Number:</b>
+            <input type="tel"
+                   placeholder="Enter Your Phone Number - Eg: 9876543210"
+                   value="">
+        </div>
+
+        <div class="input-group">
+            <b>Delivery Address:</b>
+            <input type="text"
+                   placeholder="Enter Your Full Address - Eg: Bengaluru, Karnataka">
+        </div>
+
+        <p style="font-size:12px;color:#555">
+            📲 Delivery boy will call you on this number before coming.
+        </p>
+
+        <button class="track-btn"
+                onclick="alert('Address & Phone Saved! Delivery boy will call you.')">
+            💾 Save Address
+        </button>
+    </div>
+
+    <h4>📅 Expected Delivery</h4>
+    <div class="order-info">
+        🚚 Within 3 Days From Order Date
+    </div>
+
+    <h3>🚀 Where Is Your Order?</h3>
+
+    <div class="step done">
+        ✅ Order Placed<br>
+        <small>We have received your order.</small>
+    </div>
+
+    <div class="step done">
+        ✅ Seller Confirmed<br>
+        <small>Seller has confirmed your order.</small>
+    </div>
+
+    <div class="step {% if o['status'] != 'Order Placed' %}done{% endif %}">
+        📦 Packed<br>
+        <small>Product is packed and ready.</small>
+    </div>
+
+    <div class="step">
+        🚚 Out For Delivery<br>
+        <small>Delivery boy will call you when reaching.</small>
+    </div>
+
+    <div class="step">
+        🏠 Delivered<br>
+        <small>Payment will be released to seller after delivery.</small>
+    </div>
+
+    <h3>🗺️ Live Location - Delivery Boy</h3>
+
+    <div class="map-box">
+        <iframe
+            src="https://www.google.com/maps?q=Bengaluru,Karnataka&output=embed"
+            style="border:0"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <p style="font-size:13px;color:gray">
+        📍 Map shows Bengaluru, Karnataka. Actual live delivery tracking
+        requires a connected GPS tracking system.
+    </p>
+
+    <div class="delivery-person">
+        <h4>🚚 Delivery Boy Details</h4>
+        <b>Name:</b> Ravi Kumar<br>
+        📞 <a href="tel:9876543210">Call 9876543210</a>
+    </div>
+
+    <div class="escrow">
+        🔐 Total Paid (Escrow Safe): Rs.{{o['price']}}
+    </div>
+
+    <div class="button-area">
+
+        <a href="/my_orders">
+            <button class="track-btn">📦 View My Orders</button>
+        </a>
+
+        <a href="/delete_order/{{o['id']}}">
+            <button class="cancel-btn"
+                    onclick="return confirm('Cancel This Order?')">
+                ❌ Cancel Order
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="empty">
+    <div class="empty-icon">📭</div>
+    <h2>No Orders to Track Yet!</h2>
+    <p>Your orders will appear here after placing an order.</p>
+    <a href="/">
+        <button class="track-btn">🛍️ Shop Now</button>
+    </a>
+</div>
+
+{% endfor %}
+
+<div class="footer">
+    <a href="/">🏠 Continue Shopping</a> |
+    <a href="/my_orders">📦 My Orders</a> |
+    <a href="/complaint">📩 Report Problem</a>
+</div>
+
+</div>
+
+</body>
+</html>
+```

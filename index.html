@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><title>REVENDO - Buy and Sell Pre-Owned Goods</title>
+<style>body{font-family:Arial;margin:0;background:#f1f3f6}.header{background:#2874f0;color:white;padding:15px;display:flex;justify-content:space-between;flex-wrap:wrap}.header a{color:white;text-decoration:none;margin:0 10px}.banner{background:#ff9f00;color:white;padding:30px;text-align:center}.card{background:white;margin:15px;padding:15px;border-radius:10px;display:inline-block;width:280px;vertical-align:top}.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}.btn{background:#ff9f00;color:white;padding:10px 15px;border:none;border-radius:5px;text-decoration:none;display:inline-block}.section{background:white;margin:15px;padding:20px;border-radius:10px}.green{background:#e8f5e9}.cat{background:white;padding:12px 18px;border-radius:20px;display:inline-block;margin:5px;border:1px solid #ddd;font-weight:bold;cursor:pointer}.cat:hover{background:#2874f0;color:white}.search-box{padding:20px;text-align:center;background:white;margin:15px;border-radius:10px}.search-box input{padding:12px;width:60%;border:1px solid #ddd;border-radius:8px;font-size:16px}.search-box button{padding:12px 20px;background:#2874f0;color:white;border:none;border-radius:8px;cursor:pointer}</style>
+</head><body>
+<div class="header"><b>REVENDO 🇮🇳</b><div><a href="/">Home</a><a href="/my_orders">My Orders</a><a href="/seller_orders">Seller Orders</a><a href="/profile">My Profile</a><a href="/repair">Repair Service</a><a href="/ai_price">AI Price</a><a href="/admin">Admin</a><a href="/complaint">Complaint</a>{% if user %}<span>Welcome {{user}} | <a href="/logout">Logout</a></span>{% else %}<a href="/login">Login</a>{% endif %}</div></div>
+<div class="banner"><h1>Buy and sell Pre owned goods</h1><p>Students | Farmers | Local Workers </p><p> 🌱 Green Points | 🔒 Escrow Secure Payment</p><a href="/add_product" style="background:#2e7d32;color:white;padding:12px 20px;border-radius:8px;text-decoration:none">Sell Now - Earn Money</a></div>
+
+<div class="section green"><h2>
+<!-- MODULE 3 : SEARCH + CATEGORY - FIXED -->
+<div class="search-box">
+<form method="GET" action="/">
+<input type="text" name="q" value="{{search or ''}}" placeholder="🔍 Search - Laptop, Mobile, Cycle, Farmer...">
+<button type="submit">Search</button>
+{% if search %}<a href="/" style="margin-left:10px;color:red">Clear ❌</a>{% endif %}
+</form>
+</div>
+
+<div style="padding:0 15px;text-align:center">
+<h3>📂 Shop By Category</h3>
+<a href="/" style="text-decoration:none;color:black"><div class="cat">🏠 All</div></a>
+<a href="/category/Students" style="text-decoration:none;color:black"><div class="cat">🎓 Students</div></a>
+<a href="/category/Farmers" style="text-decoration:none;color:black"><div class="cat">🚜 Farmers</div></a>
+<a href="/category/Local Workers" style="text-decoration:none;color:black"><div class="cat">👷 Local Workers</div></a>
+<a href="/category/Repair Before Sell" style="text-decoration:none;color:black"><div class="cat">🔧 Repair Before Sell</div></a>
+<a href="/category/E-Waste" style="text-decoration:none;color:black"><div class="cat">♻️ E-Waste</div></a>
+</div>
+
+<div style="padding:0 15px"><h2>🔥 Products For You {% if search %} - Result for "{{search}}"{% endif %} ({{products|length}})</h2>
+{% if products|length == 0 %}
+<p style="background:white;padding:20px;border-radius:10px">No Product Found for "{{search}}" 😢 <a href="/">Show All Products</a></p>
+{% endif %}
+{% for p in products %}
+<div class="card"><img src="{{p['image']}}"><h3>{{p['name']}}</h3><p>{{p['description']}}</p><p><b>Rs.{{p['price']}}</b> <s>Rs.{{p['old_price']}}</s> <span style="color:green">{{p['category']}}</span></p><p>Seller: {{p['seller']}} | {{p['stock']}}</p><a class="btn" href="/product/{{p['id']}}">View Details</a> <a class="btn" style="background:#2874f0" href="/add_to_cart/{{p['id']}}">Add to Cart</a><br><br>
+<a href="/edit_product/{{p['id']}}" style="text-decoration:none"><button style="background:#ff9800;color:white;padding:8px;border:none;border-radius:8px;width:100%;cursor:pointer">✏️ Edit / Update Product</button></a><br><br>
+<a href="/delete_product/{{p['id']}}" onclick="return confirm('Are you sure to delete?')" style="color:red;font-size:13px">🗑️ Delete This Item</a></div>
+{% endfor %}</div>
+<div class="section"><h2>🚜 Farmer Special - Take On Rent</h2><p>Machine is expensive to buy? Take on rent, starting from Rs.500/day only.</p><a href="/category/Farmers" style="color:#2874f0">View Farmer Products →</a></div>
+<div class="section"><h2>🎓 Student Special - Exchange Offer</h2><p>No money? Give one old item, take the item you need. No Money Needed!</p><a href="/category/Students" style="color:#2874f0">View Student Products →</a></div>
+<div class="section" style="text-align:center"><p><a href="/admin">Admin Panel</a> | <a href="/complaint">Complaint Box</a> | <a href="/tracking">Track Order</a> | <a href="/cart">My Cart</a></p><p>REVENDO - Made for India 🇮🇳</p></div>
+</body></html> 
